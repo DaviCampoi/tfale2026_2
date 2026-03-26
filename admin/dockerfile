@@ -1,0 +1,13 @@
+# Imagem base
+FROM nginx:alpine
+
+# Remove default
+RUN rm -rf /usr/share/nginx/html/*
+
+# Copia os arquivos da pasta admin para o Nginx
+COPY . /usr/share/nginx/html
+
+# Expõe porta 80
+EXPOSE 80
+
+# Comando default do Nginx já serve na porta 80

@@ -1,0 +1,60 @@
+version: '3.8'
+
+services:
+  nginx:
+    image: nginx:latest
+    container_name: nginx-lb
+    ports:
+      - "80:80"
+      - "443:443"
+      - "8080:8080"   # Porta para /nginx-status
+    volumes:
+      - ./nginx:/etc/nginx
+    depends_on:
+      - backend1
+      - backend2
+      - backend3
+      - frontend
+      - admin
+    networks:
+      - tf04-network
+
+  backend1:
+    build: ./backend
+    container_name: backend1
+    environment:
+      - INSTANCE_ID=backend1
+    networks:
+      - tf04-network
+
+  backend2:
+    build: ./backend
+    container_name: backend2
+    environment:
+      - INSTANCE_ID=backend2
+    networks:
+      - tf04-network
+
+  backend3:
+    build: ./backend
+    container_name: backend3
+    environment:
+      - INSTANCE_ID=backend3
+    networks:
+      - tf04-network
+
+  frontend:
+    build: ./frontend
+    container_name: frontend
+    networks:
+      - tf04-network
+
+  admin:
+    build: ./admin
+    container_name: admin
+    networks:
+      - tf04-network
+
+networks:
+  tf04-network:
+    driver: bridge
